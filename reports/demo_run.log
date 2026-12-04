@@ -1,0 +1,44 @@
+[   0.0s] 1/5 training semantic classifier on family-A grammar (background)
+[   0.0s] 2/5 generating 100,000 held-out calls (family C, seed 2026)
+[  37.3s]     {'calls': 100000, 'malformed': 200, 'duplicates': 320} in 37.3s
+[  37.7s]     classifier trained in 19.26s
+[  37.7s] 3/5 auditing with auto workers
+[  74.3s]     99,800 calls audited, 2,753 calls/s (stage1 25.1s, judge+fusion 2.6s, persist 8.6s)
+[  74.3s] 4/5 evaluating against ground truth
+[ 100.1s] 5/5 writing reports
+
+==============================================================================
+VOICEGUARD BENCHMARK (test set: C (frozen test set, never tuned on))
+==============================================================================
+calls=99,800  throughput=2,752.5 calls/s  p50=10.584ms p99=16.018ms
+invariants: ALL PASSED  dlq=200 dupes=320 judge_calls=10725
+
+mode          micro P  micro R  micro F1  macro F1  clean FA
+rules_only      0.951    0.811     0.875     0.822     0.022
+rules+ml        0.952    0.824     0.883     0.825     0.022
+full            0.915    0.855     0.884     0.853     0.031
+
+policy      P      R     F1  support
+P01     1.000  1.000  1.000     1900
+P02     1.000  1.000  1.000     6764
+P03     1.000  1.000  1.000     1200
+P04     1.000  1.000  1.000     2733
+P05     1.000  1.000  1.000     1460
+P06     1.000  0.745  0.854     1452
+P07     0.414  0.393  0.403     2711
+P08     0.361  0.440  0.397     2723
+P09     0.506  0.168  0.252     2700
+P10     1.000  1.000  1.000     5019
+P11     1.000  1.000  1.000     2892
+P12     1.000  0.799  0.888     8460
+P13     1.000  1.000  1.000     4438
+P14     1.000  1.000  1.000     5462
+P15     1.000  1.000  1.000     1620
+
+content policies vs naive keyword grep: F1 0.436 -> 0.675
+agent regression flags: ['yv-agent-v4']
+[ 100.1s] done. Reports: reports\benchmark.md | dashboard: make serve
+
+real	1m44.564s
+user	0m0.031s
+sys	0m0.000s

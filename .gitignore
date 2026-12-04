@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+out/
+data/
+work/
+artifacts/
+# reports/ is committed: it is the evidence behind the numbers in SUBMISSION.md

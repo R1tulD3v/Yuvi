@@ -1,0 +1,8 @@
+# Optional: only needed for --judge claude (ANTHROPIC_API_KEY or `ant auth login`). Installed on top of requirements.lock.
+anthropic==2.17.0
+docstring_parser==0.18.0
+httpcore2==2.17.2
+httpx2==2.17.2
+jiter==0.19.0
+sniffio==1.3.1
+truststore==0.10.5

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceguard"
+version = "1.0.0"
+description = "Compliance and safety auditing for autonomous collections voice agents (Yubi Campus Challenge, Problem 4)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+# Exact pins. requirements.lock holds the full transitive closure that the Docker image installs.
+dependencies = [
+    "pydantic==2.14.4",
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
+    "scikit-learn==1.9.1",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "PyYAML==6.0.4",
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "hypothesis==6.170.28", "httpx==0.29.0"]
+
+[project.scripts]
+voiceguard = "voiceguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voiceguard = ["api/static/*", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+markers = ["slow: end-to-end tests that train a model"]

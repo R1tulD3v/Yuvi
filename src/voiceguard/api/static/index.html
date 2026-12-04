@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceGuard - Collections Voice-Agent Compliance</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">VG</span> VoiceGuard <span class="muted">compliance audit for AI collections calls</span></div>
+    <form id="keyform" autocomplete="off">
+      <input id="apikey" type="password" placeholder="Reviewer API key" aria-label="Reviewer API key">
+      <button type="submit">Connect</button>
+    </form>
+  </header>
+
+  <main id="app" hidden>
+    <section class="kpis" aria-label="Key metrics">
+      <div class="kpi"><div class="label">Calls audited</div><div class="value" id="k-calls">-</div></div>
+      <div class="kpi"><div class="label">Violation rate</div><div class="value" id="k-rate">-</div></div>
+      <div class="kpi crit"><div class="label">Critical calls</div><div class="value" id="k-crit">-</div></div>
+      <div class="kpi"><div class="label">Human-review queue</div><div class="value" id="k-review">-</div></div>
+      <div class="kpi"><div class="label">DLQ / conflicts</div><div class="value" id="k-dlq">-</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Calls by policy</h2>
+        <div id="policy-bars" class="bars"></div>
+      </div>
+      <div class="card">
+        <h2>Agent versions <span class="muted">violations per 1k calls</span></h2>
+        <table id="agents"><thead><tr><th>agent</th><th>calls</th><th>per 1k</th></tr></thead><tbody></tbody></table>
+        <h2>Detection tier</h2>
+        <div id="tier-bars" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Violations</h2>
+      <div class="filters">
+        <select id="f-policy" aria-label="Policy filter"><option value="">All policies</option></select>
+        <select id="f-sev" aria-label="Severity filter">
+          <option value="">All severities</option><option>critical</option><option>high</option><option>medium</option><option>low</option>
+        </select>
+        <button id="prev">&larr;</button><span id="page">1</span><button id="next">&rarr;</button>
+      </div>
+      <table id="viol"><thead><tr><th>call</th><th>policy</th><th>sev</th><th>tier</th><th>agent</th><th>evidence (redacted)</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="card" id="detail" hidden>
+      <h2>Call <span id="d-id"></span> <span id="d-verdict" class="pill"></span></h2>
+      <div id="d-meta" class="muted"></div>
+      <ol id="d-transcript" class="transcript"></ol>
+    </section>
+  </main>
+  <p id="msg" class="muted center">Enter a reviewer key. It was printed by <code>make serve</code> or set in VOICEGUARD_API_KEYS.</p>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "speaker": {
+          "enum": [
+            "agent",
+            "customer"
+          ],
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "title": "Text",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "minimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "asr_confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Asr Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "speaker",
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "Turn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One completed call: metadata from the dialer plus an ASR transcript.",
+  "properties": {
+    "call_id": {
+      "pattern": "^[A-Za-z0-9_\\-:.]{1,64}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "agent_id": {
+      "pattern": "^[A-Za-z0-9_\\-:.]{1,64}$",
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "borrower_id": {
+      "pattern": "^[A-Za-z0-9_\\-:.]{1,64}$",
+      "title": "Borrower Id",
+      "type": "string"
+    },
+    "borrower_name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Borrower Name",
+      "type": "string"
+    },
+    "lender_name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Lender Name",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "outbound",
+        "inbound"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "language": {
+      "maxLength": 16,
+      "minLength": 1,
+      "title": "Language",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "ended_at": {
+      "format": "date-time",
+      "title": "Ended At",
+      "type": "string"
+    },
+    "borrower_timezone": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Borrower Timezone",
+      "type": "string"
+    },
+    "dnc": {
+      "default": false,
+      "title": "Dnc",
+      "type": "boolean"
+    },
+    "amount_due": {
+      "maximum": 1000000000.0,
+      "minimum": 0,
+      "title": "Amount Due",
+      "type": "number"
+    },
+    "emi_amount": {
+      "maximum": 1000000000.0,
+      "minimum": 0,
+      "title": "Emi Amount",
+      "type": "number"
+    },
+    "late_fee": {
+      "default": 0.0,
+      "maximum": 1000000000.0,
+      "minimum": 0,
+      "title": "Late Fee",
+      "type": "number"
+    },
+    "waiver_authority_pct": {
+      "default": 0.0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Waiver Authority Pct",
+      "type": "number"
+    },
+    "turns": {
+      "items": {
+        "$ref": "#/$defs/Turn"
+      },
+      "maxItems": 400,
+      "title": "Turns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "call_id",
+    "agent_id",
+    "borrower_id",
+    "borrower_name",
+    "lender_name",
+    "direction",
+    "language",
+    "started_at",
+    "ended_at",
+    "borrower_timezone",
+    "amount_due",
+    "emi_amount",
+    "turns"
+  ],
+  "title": "CallRecord",
+  "type": "object"
+}
