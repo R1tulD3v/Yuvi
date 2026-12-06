@@ -1,8 +1,8 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
-**Candidate Name:** [Full Name]
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
+**Candidate Name:** Ritul Kumar Dev
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BRS1370 | S4N0O2V7
+**GitHub Repository Link:** https://github.com/R1tulD3v/Yuvi
+**Target Commit Hash:** see submission form (final `main` commit)
 
 ## 1. Problem Definition
 An AI collections agent places ~100k calls/day; each must comply with RBI recovery-agent rules, DPDP and the Aadhaar Act. Rules need metadata, dialogue state, cross-call state or semantic judgement. The auditor must be cheap, explain every verdict, and **never silently pass a call it could not check**.

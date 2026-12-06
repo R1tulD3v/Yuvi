@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+      - name: Install pinned dependencies
+        run: pip install --no-deps -r requirements.lock && pip check
+      - name: Run tests
+        run: PYTHONPATH=src python -m pytest tests
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t voiceguard .
+      - name: One-command run (must finish in under 3 minutes)
+        run: |
+          start=$(date +%s)
+          docker run --rm voiceguard
+          echo "wall time: $(( $(date +%s) - start ))s"
